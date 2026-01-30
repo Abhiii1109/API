@@ -1,0 +1,297 @@
+{
+  "info": {
+    "name": "Task Management API",
+    "description": "Complete REST API for Task Management with CRUD operations, pagination, filtering, and search",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000/api/v1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["health"]
+        },
+        "description": "Check if server is running"
+      }
+    },
+    {
+      "name": "Create Task",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Complete project documentation\",\n  \"description\": \"Write comprehensive README and API documentation for the task management system\",\n  \"status\": \"pending\",\n  \"priority\": \"high\",\n  \"dueDate\": \"2026-02-15\",\n  \"tags\": [\"documentation\", \"urgent\"]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/tasks",
+          "host": ["{{base_url}}"],
+          "path": ["tasks"]
+        },
+        "description": "Create a new task with title, description, status, priority, due date, and tags"
+      }
+    },
+    {
+      "name": "Get All Tasks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks",
+          "host": ["{{base_url}}"],
+          "path": ["tasks"]
+        },
+        "description": "Retrieve all tasks without any filters"
+      }
+    },
+    {
+      "name": "Get Tasks with Pagination",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks?page=1&limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["tasks"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1",
+              "description": "Page number (default: 1)"
+            },
+            {
+              "key": "limit",
+              "value": "10",
+              "description": "Items per page (default: 10, max: 100)"
+            }
+          ]
+        },
+        "description": "Get tasks with pagination - specify page number and limit"
+      }
+    },
+    {
+      "name": "Filter by Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks?status=pending",
+          "host": ["{{base_url}}"],
+          "path": ["tasks"],
+          "query": [
+            {
+              "key": "status",
+              "value": "pending",
+              "description": "Filter by status: pending, in-progress, completed, cancelled"
+            }
+          ]
+        },
+        "description": "Filter tasks by status (pending, in-progress, completed, cancelled)"
+      }
+    },
+    {
+      "name": "Filter by Priority",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks?priority=high",
+          "host": ["{{base_url}}"],
+          "path": ["tasks"],
+          "query": [
+            {
+              "key": "priority",
+              "value": "high",
+              "description": "Filter by priority: low, medium, high, urgent"
+            }
+          ]
+        },
+        "description": "Filter tasks by priority level (low, medium, high, urgent)"
+      }
+    },
+    {
+      "name": "Sort Tasks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks?sortBy=createdAt&order=desc",
+          "host": ["{{base_url}}"],
+          "path": ["tasks"],
+          "query": [
+            {
+              "key": "sortBy",
+              "value": "createdAt",
+              "description": "Sort by: createdAt, updatedAt, dueDate, priority, title"
+            },
+            {
+              "key": "order",
+              "value": "desc",
+              "description": "Order: asc or desc"
+            }
+          ]
+        },
+        "description": "Sort tasks by any field in ascending or descending order"
+      }
+    },
+    {
+      "name": "Advanced Filter (Multiple)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks?page=1&limit=5&status=pending&priority=high&sortBy=dueDate&order=asc",
+          "host": ["{{base_url}}"],
+          "path": ["tasks"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            },
+            {
+              "key": "status",
+              "value": "pending"
+            },
+            {
+              "key": "priority",
+              "value": "high"
+            },
+            {
+              "key": "sortBy",
+              "value": "dueDate"
+            },
+            {
+              "key": "order",
+              "value": "asc"
+            }
+          ]
+        },
+        "description": "Combine multiple filters: pagination, status, priority, and sorting"
+      }
+    },
+    {
+      "name": "Get Task by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks/:id",
+          "host": ["{{base_url}}"],
+          "path": ["tasks", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "65a1b2c3d4e5f6g7h8i9j0k1",
+              "description": "Replace with actual task ID"
+            }
+          ]
+        },
+        "description": "Retrieve a single task by its ID"
+      }
+    },
+    {
+      "name": "Update Task",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"in-progress\",\n  \"priority\": \"urgent\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/tasks/:id",
+          "host": ["{{base_url}}"],
+          "path": ["tasks", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "65a1b2c3d4e5f6g7h8i9j0k1",
+              "description": "Replace with actual task ID"
+            }
+          ]
+        },
+        "description": "Update task fields (partial update supported)"
+      }
+    },
+    {
+      "name": "Delete Task",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks/:id",
+          "host": ["{{base_url}}"],
+          "path": ["tasks", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "65a1b2c3d4e5f6g7h8i9j0k1",
+              "description": "Replace with actual task ID"
+            }
+          ]
+        },
+        "description": "Delete a task by its ID"
+      }
+    },
+    {
+      "name": "Get Task Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks/stats",
+          "host": ["{{base_url}}"],
+          "path": ["tasks", "stats"]
+        },
+        "description": "Get aggregated statistics of all tasks (by status and priority)"
+      }
+    },
+    {
+      "name": "Search Tasks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks/search?q=documentation",
+          "host": ["{{base_url}}"],
+          "path": ["tasks", "search"],
+          "query": [
+            {
+              "key": "q",
+              "value": "documentation",
+              "description": "Search keyword (searches in title and description)"
+            }
+          ]
+        },
+        "description": "Full-text search across task titles and descriptions"
+      }
+    }
+  ]
+}
